@@ -1,0 +1,279 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --concreto: #E2DFD8;
+    --concreto-escuro: #CBC7BE;
+    --tinta: #0F1E3D;
+    --caixa-dagua: #1F5FBF;
+    --fita: #F3C623;
+    --branco: #FFFFFF;
+    --fonte-cartaz: "Big Shoulders", "Arial Narrow", sans-serif;
+    --fonte-texto: "Archivo", Arial, sans-serif;
+}
+
+body {
+    background-color: var(--concreto);
+    color: var(--tinta);
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+a {
+    color: inherit;
+}
+
+.conteudo {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 32px;
+}
+
+.topo {
+    padding-block: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--fonte-cartaz);
+    font-size: 28px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    gap: 28px;
+}
+
+.menu a {
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+.menu a:hover,
+.menu a.atual {
+    border-bottom-color: var(--fita);
+}
+
+.titulo-pagina {
+    font-family: var(--fonte-cartaz);
+    font-size: 112px;
+    font-weight: 900;
+    line-height: 0.95;
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.inscricao {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 48px;
+    align-items: start;
+    margin-bottom: 28px;
+}
+
+.inscricao-texto h2 {
+    font-family: var(--fonte-cartaz);
+    font-size: 32px;
+    line-height: 0.95;
+    margin-bottom: 14px;
+    max-width: 200px;
+}
+
+.inscricao-texto p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    max-width: 280px;
+}
+
+.aviso {
+    background-color: var(--fita);
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    max-width: 280px;
+    margin-top: 18px;
+}
+
+.formulario {
+    background-color: var(--branco);
+    border: 2px solid var(--tinta);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.campo label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campo input:not([type="radio"]):not([type="checkbox"]),
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid var(--tinta);
+    background-color: var(--concreto);
+    color: var(--tinta);
+    font-family: var(--fonte-texto);
+    font-size: 12px;
+    outline: none;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--caixa-dagua);
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.opcoes label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.opcoes input,
+.autorizacao input {
+    accent-color: var(--tinta);
+}
+
+.autorizacao label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+}
+
+.botao {
+    align-self: flex-start;
+    background-color: var(--tinta);
+    color: var(--branco);
+    border: none;
+    padding: 10px 18px;
+    font-family: var(--fonte-texto);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background-color: var(--caixa-dagua);
+}
+
+.rodape {
+    margin-top: 50px;
+    background-color: var(--tinta);
+    color: var(--concreto);
+    padding: 32px 0;
+}
+
+.rodape-colunas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.rodape h4 {
+    font-family: var(--fonte-cartaz);
+    font-size: 22px;
+    color: var(--fita);
+    margin-bottom: 8px;
+}
+
+.rodape p {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .conteudo {
+        padding-inline: 22px;
+    }
+
+    .titulo-pagina {
+        font-size: 82px;
+    }
+
+    .inscricao {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .inscricao-texto h2 {
+        max-width: 100%;
+    }
+
+    .inscricao-texto p,
+    .aviso {
+        max-width: 100%;
+    }
+
+    .rodape-colunas {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .topo {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .menu {
+        gap: 20px;
+    }
+
+    .titulo-pagina {
+        font-size: 68px;
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario {
+        padding: 16px;
+    }
+
+    .rodape-colunas {
+        grid-template-columns: 1fr;
+    }
+}
